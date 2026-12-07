@@ -2,6 +2,8 @@
 
 기능을 켜고 끄는 관리 요청과 사용 시점의 플래그 평가 요청을 분리한 Node.js·TypeScript API입니다. PostgreSQL에 플래그와 감사 이력을 저장하고 Redis로 평가 결과를 캐시합니다.
 
+## 서비스 구성
+
 | 서비스 | 역할 |
 |---|---|
 | Feature Flag API | JWT로 관리 요청을 인증하고 변경 이력을 기록합니다. API 키로 단건·일괄 평가를 제공합니다. |
@@ -10,9 +12,10 @@
 
 ## 로컬 실행
 
-Node.js 20.x, 로컬 PostgreSQL 및 Redis를 준비하세요. 저장소 루트의 환경 설정 예시에 맞춰 개발용 DB, Redis 연결 정보와 JWT 비밀값을 로컬 환경에 설정합니다.
+Node.js 20.x, 로컬 PostgreSQL 및 Redis를 준비하세요. Docker Compose를 쓰는 경우 아래 명령으로 DB와 캐시를 먼저 실행하세요. `.env.example`에는 MySQL 기본값이 남아 있으므로, 로컬 `.env`에는 Compose의 PostgreSQL 설정(`DB_HOST=localhost`, `DB_PORT=5432`, `DB_NAME=feature_flag`, `DB_USER=postgres`, `DB_PASSWORD=postgres`)을 적용하세요. 로컬 개발용 `JWT_SECRET`도 설정하세요.
 
 ```bash
+docker compose up -d postgres redis
 npm install
 npm run dev
 ```
@@ -31,4 +34,4 @@ npm run build
 npm start
 ```
 
-전체 테스트는 npm test, 커버리지는 npm run test:coverage로 확인할 수 있습니다. 이 초안에서는 공개 main의 README와 package.json에서 명령과 서비스 역할을 확인했습니다. 이번 검증은 Job Agent Lab에 집중했으며 Feature Flag API의 런타임·테스트 및 세 서비스 통합 구동은 미검증입니다.
+전체 테스트는 `npm test`, 커버리지는 `npm run test:coverage`로 확인할 수 있습니다.
